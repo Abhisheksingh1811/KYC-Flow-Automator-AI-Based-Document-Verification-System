@@ -1,8 +1,8 @@
-# KYCFlow Automator — AI-Based Document Verification System
+# KYC Flow Automator — AI-Based Document Verification System
 
-KYCFlow Automator is a lightweight AI-based KYC verification system that allows users to upload an identity document and a selfie for automated document validation, OCR-based text extraction, face matching, and verification status tracking.
+KYC Flow Automator is a lightweight AI-based document verification system that allows users to upload an identity document and a selfie for automated KYC verification. The system performs document quality validation, OCR-based text extraction, face detection, face matching, and verification status tracking through a simple React and FastAPI workflow.
 
-The project is built as a small fintech-style automation system using a React frontend and FastAPI backend. It demonstrates how document processing, image validation, OCR, and face verification can be combined into a simple KYC workflow.
+This project is designed as a compact fintech-style automation system that demonstrates how OCR, image processing, and backend APIs can be used to automate basic identity verification workflows.
 
 ---
 
@@ -10,14 +10,14 @@ The project is built as a small fintech-style automation system using a React fr
 
 * Upload identity document and selfie images
 * Validate uploaded document quality using OpenCV checks
-* Extract text from ID documents using PyTesseract OCR
+* Extract text from identity documents using PyTesseract OCR
 * Detect faces in ID document and selfie images
-* Compare ID document face with selfie face
-* Generate face match confidence score
+* Compare the face from the ID document with the selfie
+* Generate a face match confidence score
 * Store KYC verification records in a local database
 * Display verification result on the frontend
 * FastAPI Swagger/OpenAPI documentation
-* React-based user interface for KYC submission
+* React-based KYC submission interface
 
 ---
 
@@ -51,7 +51,7 @@ The project is built as a small fintech-style automation system using a React fr
 ## Project Structure
 
 ```text
-KYCFlow-Automator/
+KYC-Flow-Automator/
 ├── src/
 │   ├── api/
 │   │   ├── main.py
@@ -80,24 +80,24 @@ KYCFlow-Automator/
 1. User enters customer details.
 2. User uploads an identity document image.
 3. User uploads a selfie image.
-4. Backend validates the uploaded document image.
+4. Backend validates the document image quality.
 5. OCR extracts text from the identity document.
-6. OpenCV detects and compares faces from the document and selfie.
-7. A confidence score is generated.
+6. OpenCV detects faces in both the document and selfie.
+7. The system compares both face images and generates a confidence score.
 8. The verification result is returned to the frontend.
-9. KYC record is stored in the local database.
+9. The KYC record is stored in the local database.
 
 ---
 
 ## Backend Setup
 
-### 1. Create virtual environment
+### 1. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 2. Activate virtual environment
+### 2. Activate the virtual environment
 
 For Windows PowerShell:
 
@@ -105,7 +105,7 @@ For Windows PowerShell:
 .\venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install backend dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -121,7 +121,7 @@ pip install sqlalchemy pillow pytesseract aiofiles
 
 ## Tesseract OCR Setup
 
-PyTesseract requires Tesseract OCR to be installed on the system.
+PyTesseract requires Tesseract OCR to be installed separately on the system.
 
 For Windows, install Tesseract OCR and add it to PATH.
 
@@ -131,7 +131,7 @@ Common installation path:
 C:\Program Files\Tesseract-OCR
 ```
 
-To temporarily add it to the current terminal:
+To temporarily add Tesseract to the current terminal:
 
 ```powershell
 $env:Path += ";C:\Program Files\Tesseract-OCR"
@@ -195,32 +195,6 @@ http://localhost:5173
 
 ---
 
-## Test Data
-
-Use the following sample values:
-
-```text
-Customer ID: KYC001
-Full Name: Rahul Sharma
-```
-
-Upload:
-
-```text
-ID Document: A clear dummy ID card image
-Selfie: A clear selfie image of the same person
-```
-
-For successful verification, make sure:
-
-* The ID document image is clear
-* The selfie is well-lit
-* The same face is visible in both images
-* The document image has readable text
-* Images are not blurry or too dark
-
----
-
 ## API Endpoint
 
 ### Initiate KYC Verification
@@ -244,7 +218,7 @@ id_document
 selfie
 ```
 
-Sample response:
+Sample success response:
 
 ```json
 {
@@ -258,22 +232,48 @@ Sample response:
 
 ---
 
+## Test Data
+
+Use the following sample values:
+
+```text
+Customer ID: KYC001
+Full Name: Rahul Sharma
+```
+
+Upload:
+
+```text
+ID Document: A clear dummy ID card image
+Selfie: A clear selfie image of the same person
+```
+
+For successful verification:
+
+* The ID document image should be clear
+* The selfie should be well-lit
+* The same face should be visible in both images
+* The document should contain readable text
+* Images should not be blurry or too dark
+
+---
+
 ## Current Implementation Status
 
-Completed:
+### Completed
 
 * React frontend
 * FastAPI backend
 * Document upload
 * Selfie upload
-* OCR text extraction
+* OCR-based text extraction
 * OpenCV-based document validation
 * Face detection and comparison
 * Confidence score display
 * SQLite-based KYC record storage
 * Swagger/OpenAPI documentation
 
-Planned enhancements:
+### Planned Enhancements
 
 * PostgreSQL migration
 * Docker and Docker Compose setup
@@ -281,19 +281,19 @@ Planned enhancements:
 * Admin review dashboard
 * Pending, approved, and rejected workflow
 * Audit-ready KYC records
-* Cleaner UI branding for KYCFlow Automator
+* Improved KYC Flow Automator branding and UI polish
 
 ---
 
 ## Future Scope
 
-The current version is a working lightweight KYC verification prototype. It can be extended into a production-style KYC automation platform by adding PostgreSQL persistence, duplicate document checks, role-based admin review, Dockerized deployment, and audit logs.
+The current version is a working lightweight KYC verification prototype. It can be extended into a production-style KYC automation platform by adding PostgreSQL persistence, duplicate document checks, admin review actions, Dockerized deployment, audit logs, and verification status workflows.
 
 ---
 
 ## Resume Summary
 
-**KYCFlow Automator — AI-Based Document Verification System**
+**KYC Flow Automator — AI-Based Document Verification System**
 **Technologies:** React, FastAPI, Python, OpenCV, PyTesseract, SQLite, Swagger/OpenAPI
 
 Built a lightweight KYC verification system where users upload identity documents and selfies for OCR-based text extraction, document validation, face matching, and verification status tracking. Implemented OpenCV-based image quality checks, PyTesseract OCR extraction, face match scoring, and local KYC record persistence.

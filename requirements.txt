@@ -1,0 +1,12 @@
+fastapi==0.68.2
+uvicorn==0.15.0
+python-multipart==0.0.5
+pydantic==1.10.26
+numpy==1.26.4
+opencv-python-headless==4.8.1.78
+python-jose==3.3.0
+passlib==1.7.4
+sqlalchemy==1.4.54
+pillow==10.4.0
+pytesseract==0.3.13
+aiofiles==24.1.0
